@@ -37,9 +37,15 @@ $(function () {
                         top.$.ajax({
                             url: `/api/pqr/answers/${idft}/requestSurveyByEmail`,
                         }).done(() => {
+                            // El correo queda en cola: sale en segundo plano.
                             top.notification({
-                                message: "Se ha solicitado la calificación",
+                                message: top.translate('pqr.calificacion_en_cola'),
                                 type: 'success'
+                            });
+                        }).fail(jqXHR => {
+                            top.notification({
+                                message: jqXHR.responseJSON?.message ?? top.translate('g.error_inesperado'),
+                                type: 'error'
                             });
                         });
                     },

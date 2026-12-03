@@ -15,6 +15,7 @@
     }
   },
   "pqr": {
+    "calificacion_en_cola": "La solicitud de calificación se enviará por correo en unos minutos.",
     "ver_campo_inactivo": "Ver campos inactivos",
     "etiqueta": "Etiqueta",
     "acciones": "Acciones",

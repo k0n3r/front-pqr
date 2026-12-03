@@ -15,6 +15,7 @@
     }
   },
   "pqr": {
+    "calificacion_en_cola": "The rating request will be emailed in a few minutes.",
     "ver_campo_inactivo": "View inactive fields",
     "etiqueta": "Label",
     "acciones": "Actions",
