@@ -76,7 +76,7 @@ function edit(data) {
             getAttributes: 1
         }
     }).done(response => {
-        if (+response.numero) {
+        if (+response.data?.numero) {
             top.notification({
                 type: 'error',
                 message: 'El documento ya se encuentra radicado, NO se puede editar'
@@ -93,6 +93,7 @@ function addEdit(data, isEdit) {
         minimumInputLength: 2,
         ajax: {
             url: `/api/city/autocomplete`,
+            delay: 400,
             data: function (params) {
                 return {
                     term: params.term

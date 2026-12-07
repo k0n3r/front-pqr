@@ -756,6 +756,7 @@ export default {
             multiple: false,
             ajax: {
               url: `/api/pqr/form/textFields`,
+              delay: 400,
               data: function (params) {
                 return {
                   term: params.term
