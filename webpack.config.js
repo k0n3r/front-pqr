@@ -1,8 +1,8 @@
 const webpack = require("webpack");
 const {VueLoaderPlugin} = require('vue-loader'); // Importar el plugin correctamente para Vue 3
-const HtmlWebpackPlugin = require('html-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const path = require('path');
+const HtmlPagePlugin = require('./webpack/HtmlPagePlugin');
 
 module.exports = {
     entry: {
@@ -67,23 +67,20 @@ module.exports = {
             $: "jquery",
             jQuery: "jquery"
         }),
-        new HtmlWebpackPlugin({
+        new HtmlPagePlugin({
             template: "./src/pqr/index.html",
             filename: "pqr/index.html",
-            chunks: ["pqr"],
-            hash: true
+            entry: "pqr"
         }),
-        new HtmlWebpackPlugin({
+        new HtmlPagePlugin({
             template: "./src/respuestaPqr/index.html",
             filename: "respuestaPqr/index.html",
-            chunks: ["respuestaPqr"],
-            hash: true
+            entry: "respuestaPqr"
         }),
-        new HtmlWebpackPlugin({
+        new HtmlPagePlugin({
             template: "./src/configuracionPqr/index.html",
             filename: "configuracionPqr/index.html",
-            chunks: ["configuracionPqr"],
-            hash: true
+            entry: "configuracionPqr"
         }),
         new MiniCssExtractPlugin({
             filename: '[name].[contenthash].css',
